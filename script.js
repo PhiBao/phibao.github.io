@@ -1,4 +1,67 @@
 const projects = {
+  throughline: {
+    title: "Throughline",
+    repo: "https://github.com/PhiBao/throughline",
+    live: "https://throughline-one-delta.vercel.app",
+    kicker: "01 / 06 — agent memory / finance",
+    tags: ["Meko", "ContextCon", "Four agents"],
+    detail: "A governed client memory for independent advisors. Four specialist agents prepare a cited brief from years of meeting context.",
+    proof: "Blind context recovery: 12/12 correct in both arms, with 29.4% fewer input tokens using Throughline memory instead of raw notes.",
+  },
+  bondback: {
+    title: "BondBack",
+    repo: "https://github.com/PhiBao/bondback",
+    live: "https://bondback-main.pages.dev/",
+    kicker: "02 / 06 — agentic web / deposits",
+    tags: ["Otari", "Neuro SAN", "WebCrypto"],
+    detail: "A rental-deposit pack builder: deterministic code grades each deduction and cites the lease clause, photo hash and math.",
+    proof: "Keys, lease bulk and names never leave the tab; a peer agent verifies only after an explicit consent card.",
+  },
+  padlock: {
+    title: "Padlock",
+    repo: "https://github.com/PhiBao/padlock",
+    live: "https://phibao.github.io/padlock/",
+    kicker: "03 / 06 — Cardano / launchpad",
+    tags: ["Cardano", "Preprod", "Vesting + DAO"],
+    detail: "Launch a Cardano token, vest every allocation and govern the treasury in one preprod flow.",
+    proof: "Full onchain deployment record — sale validator, vesting locks, DAO scripts and live preprod transactions.",
+  },
+  tranche: {
+    title: "Tranche",
+    repo: "https://github.com/PhiBao/tranche",
+    live: "https://tranche-serv.fly.dev",
+    kicker: "04 / 06 — payments / proof-gated",
+    tags: ["SERV", "Reppo", "Rust"],
+    detail: "Turns a milestone rubric into an executable acceptance graph and releases payment only when the evidence passes.",
+    proof: "Rust script nodes check facts with no model cost; SERV Reasoning judges the ambiguous parts and Reppo gives an independent verdict.",
+  },
+  shipcheck: {
+    title: "ShipCheck",
+    repo: "https://github.com/PhiBao/shipcheck",
+    live: "",
+    kicker: "05 / 06 — release review / Jira",
+    tags: ["Forge", "Teamwork Graph", "MCP"],
+    detail: "A Jira issue panel that joins an epic's work, docs, PRs and people signals into one permission-scoped readiness view.",
+    proof: "Every blocker or stale-doc row carries evidence and age; gaps become human-confirmed subtasks, and 36 tests cover the agent and MCP flow.",
+  },
+  groundtruth: {
+    title: "Groundtruth",
+    repo: "https://github.com/PhiBao/groundtruth",
+    live: "https://3000-d-4c787857637678455975336d.proxy.boxlite.ai",
+    kicker: "06 / 06 — debugging / proof bundle",
+    tags: ["microVM", "Root cause", "Attestation"],
+    detail: "Reproduces a vague failure report in an isolated machine, localizes the cause, writes the failing test, fixes it and shows the same test pass.",
+    proof: "A case file only appears when the same test fails before and passes after the patch; the bundle is SHA-256 attested.",
+  },
+  boardreceipt: {
+    title: "BoardReceipt",
+    repo: "https://github.com/PhiBao/boardreceipt",
+    live: "https://boardreceipt.vercel.app",
+    kicker: "WIN / 07 — agentware / Treg prize",
+    tags: ["Agentware 2026", "Treg: best use, 2nd", "86 finalists"],
+    detail: "An evidence-first agent for Florida HOA boards: it reads invoices as untrusted data, matches every fact to contracts and minutes, then writes a decision receipt in a sandbox.",
+    proof: "One of 86 finalists from every eligible submission; finished #74 of 519 with a final score of 83.14. Won 2nd for best use of Treg.",
+  },
   vericall: {
     title: "VeriCall",
     repo: "https://github.com/PhiBao/vericall",
@@ -166,6 +229,7 @@ const aliases = {
   "open pylon mezo": "open pylon",
   "open we-made-it": "open wemadeit",
   "open we made it": "open wemadeit",
+  "open board-receipt": "open boardreceipt",
   "open guarded-alpha": "open guarded",
   "open trust-grid-sol": "open trustgrid",
   "open blind-deal": "open blinddeal",
@@ -226,6 +290,7 @@ function runCommand(rawCommand) {
 
   if (normalized === "wins") {
     const wins = [
+      ["BoardReceipt", "Agentware 2026 — Treg: best use, 2nd · #74/519 · 83.14", "https://github.com/PhiBao/boardreceipt"],
       ["Ratchet", "Binance Agent OS — Track A winner", "https://github.com/PhiBao/ratchet"],
       ["Parity", "CoinMarketCap API — Top 30", "https://github.com/PhiBao/parity"],
       ["Gotham Court", "GenLayer — Onchain Justice winner", "https://github.com/PhiBao/gotham-court"],
@@ -233,7 +298,7 @@ function runCommand(rawCommand) {
       ["SoVibe", "SoSoValue Buildathon — winner build", "https://github.com/PhiBao/so-vibe"],
       ["BlindDeal", "Akindo Buildathon — winner build", "https://github.com/PhiBao/blind-deal"],
     ];
-    line(`<span class="prompt">wins</span> 06 winner builds`);
+    line(`<span class="prompt">wins</span> 07 winner builds`);
     wins.forEach(([name, award, url]) => line(`&nbsp;&nbsp;${link(url, name)} — ${award}`));
     return;
   }
@@ -244,7 +309,7 @@ function runCommand(rawCommand) {
   }
 
   if (normalized === "whoami") {
-    line(`<span class="prompt">whoami</span> kiter — phi bao. Independent builder shipping agents, market infrastructure, and onchain products. 06 winner builds.`);
+    line(`<span class="prompt">whoami</span> kiter — phi bao. Independent builder shipping agents, market infrastructure, and onchain products. 07 winner builds.`);
     return;
   }
 
@@ -263,7 +328,8 @@ function runCommand(rawCommand) {
     }
 
     const liveLink = project.live ? ` / ${link(project.live, "live")}` : "";
-    line(`<span class="prompt">${project.title}</span> ${project.detail} ${link(project.repo, "repo")}${liveLink}`);
+    const proofLine = project.proof ? ` ${project.proof}` : "";
+    line(`<span class="prompt">${project.title}</span> ${project.detail}${proofLine} ${link(project.repo, "repo")}${liveLink}`);
     return;
   }
 

@@ -892,7 +892,7 @@ main {
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: tickerMove 42s linear infinite;
+  animation: tickerMove 48s linear infinite;
   will-change: transform;
 }
 
