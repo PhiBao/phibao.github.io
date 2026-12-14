@@ -58,9 +58,9 @@ const projects = {
     repo: "https://github.com/PhiBao/boardreceipt",
     live: "https://boardreceipt.vercel.app",
     kicker: "WIN / 07 — agentware / Treg prize",
-    tags: ["Agentware 2026", "Treg: best use, 2nd", "86 finalists"],
+    tags: ["Agentware 2026", "Treg: best use, 2nd", "Finalist"],
     detail: "An evidence-first agent for Florida HOA boards: it reads invoices as untrusted data, matches every fact to contracts and minutes, then writes a decision receipt in a sandbox.",
-    proof: "One of 86 finalists from every eligible submission; finished #74 of 519 with a final score of 83.14. Won 2nd for best use of Treg.",
+    proof: "An Agentware finalist chosen from every eligible submission, with 2nd place for best use of Treg.",
   },
   vericall: {
     title: "VeriCall",
@@ -290,7 +290,7 @@ function runCommand(rawCommand) {
 
   if (normalized === "wins") {
     const wins = [
-      ["BoardReceipt", "Agentware 2026 — Treg: best use, 2nd · #74/519 · 83.14", "https://github.com/PhiBao/boardreceipt"],
+      ["BoardReceipt", "Agentware 2026 finalist — Treg: best use, 2nd", "https://github.com/PhiBao/boardreceipt"],
       ["Ratchet", "Binance Agent OS — Track A winner", "https://github.com/PhiBao/ratchet"],
       ["Parity", "CoinMarketCap API — Top 30", "https://github.com/PhiBao/parity"],
       ["Gotham Court", "GenLayer — Onchain Justice winner", "https://github.com/PhiBao/gotham-court"],
