@@ -56,7 +56,7 @@ const projects = {
   boardreceipt: {
     title: "BoardReceipt",
     repo: "https://github.com/PhiBao/boardreceipt",
-    live: "https://boardreceipt.vercel.app",
+    live: "https://agentwarehack.com/projects/aw364-boardreceipt/",
     kicker: "WIN / 07 — agentware / Treg prize",
     tags: ["Agentware 2026", "Treg: best use, 2nd", "Finalist"],
     detail: "An evidence-first agent for Florida HOA boards: it reads invoices as untrusted data, matches every fact to contracts and minutes, then writes a decision receipt in a sandbox.",
